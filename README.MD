@@ -43,4 +43,64 @@ docker build -t my-app .
 docker run -it my-app
 ```
 
+> use this command to remove the container as soon as it ends: `docker run -it --rm my-app`
+> use this command to detach the container: `docker run -itd  my-app`
+
 > you will notice that by default you are on `/home/app` dir
+
+### Optimisation
+
+> note that the current size of image is 411 MB
+
+1. go to [docker](https://hub.docker.com/r/oven/bun/tags)
+2. install alpine version of bun
+
+```Dockerfile
+FROM oven/bun:1 AS base
+
+# Set working directory
+WORKDIR /home/app
+
+# Copy and install dependencies first
+COPY package.json bun.lock ./
+RUN bun install
+
+# Copy source code
+COPY index.ts ./
+
+# Run the app
+CMD ["bun", "index.ts"]
+```
+
+> image size has been reduced to half
+
+4. for further layer optimisation,
+
+-   setup working dir first
+-   > then copy package.json
+-   > then install packages
+-   > copy src files
+-   > run
+
+### PORT MAPPING
+
+1. Manual PORT MAPPING
+
+```bash
+docker run -it -p 8000:8000 my-app
+```
+
+> `docker run -it(interactive) -p(port) local_machine_port:host_server_machine_port app_name`
+
+2. automatic port mapping
+
+-   go to DockerFile and add this command: `EXPOSE 8000`
+    > note: 8000 is the port assigned in the `index.ts` file of src directory
+-   write this command on terminal
+
+```bash
+docker run -it -P my-app
+```
+
+-   now `docker ps`
+-   and you can grab the port automatically assigned to you by docker
