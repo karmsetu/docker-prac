@@ -104,3 +104,13 @@ docker run -it -P my-app
 
 -   now `docker ps`
 -   and you can grab the port automatically assigned to you by docker
+
+## Publishing
+
+1. create docker account and sign-in
+2. create a repo
+3. re-build the image with repo name like `docker build -t karmsetu/bun-express-app .`
+4. run `docker login` if you aren't already logged in
+5. now `docker push karmsetu/bun-express-app`
+6. now you can download this image from anywhere
+    > [link](https://hub.docker.com/repository/docker/karmsetu/bun-express-app/general)
