@@ -1,0 +1,19 @@
+{
+    "name": "node-app",
+    "module": "index.ts",
+    "type": "module",
+    "scripts": {
+        "dev": "bun run --watch index.ts",
+        "start": "bun run  index.ts"
+    },
+    "devDependencies": {
+        "@types/bun": "latest",
+        "@types/express": "^5.0.3"
+    },
+    "peerDependencies": {
+        "typescript": "^5.0.0"
+    },
+    "dependencies": {
+        "express": "^5.1.0"
+    }
+}
